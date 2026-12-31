@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sign Up</title>
+  <link rel="stylesheet" href="/signup-page/style.css" />
+</head>
+<body>
+  <div class="card">
+    <h2>Create Account</h2>
+    <p class="subtitle">Join us in just a few seconds.</p>
+
+    <form id="signupForm" novalidate>
+      <div class="form-group">
+        <label for="fullName">Full Name</label>
+        <input type="text" id="fullName" placeholder="Ramesh " required />
+        <small class="error-msg" id="nameError"></small>
+      </div>
+
+      <div class="form-group">
+        <label for="email">Email Address</label>
+        <input type="email" id="email" placeholder="jane@example.com" required />
+        <small class="error-msg" id="emailError"></small>
+      </div>
+
+      <div class="form-group">
+        <label for="password">Password</label>
+        <div class="password-wrapper">
+          <input type="password" id="password" placeholder="At least 8 characters" required />
+          <button type="button" id="togglePassword" class="toggle-btn">Show</button>
+        </div>
+        <small class="error-msg" id="passwordError"></small>
+      </div>
+
+      <button type="submit" class="submit-btn">Sign Up</button>
+      <p id="successMsg" class="success-msg"></p>
+    </form>
+
+    <p class="footer-text">Already have an account? <a href="../login-page/index.html">Log in</a></p>
+  </div>
+
+  <script src="/signup-page/app.js"></script>
+</body>
+</html>

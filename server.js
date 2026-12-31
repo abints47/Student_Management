@@ -5,6 +5,7 @@ require('dotenv').config();
 
 const connectDB = require('./config/db');
 const studentRoutes = require('./routes/StudentRoutes');
+const LoginRoutes = require('./routes/LoginRoutes');
 
 const app = express();
 
@@ -16,11 +17,20 @@ app.use(express.static(path.join(__dirname, 'public')));
 
 app.use('/api/students', studentRoutes);
 
+
 app.get('/api/health', (req, res) => {
   res.status(200).json({ status: 'OK', message: 'API is running!' });
 });
 
-const PORT = process.env.PORT || 5000;
+app.get('/login',(req,res)=>{
+  res.sendFile(path.join(__dirname, 'public/login-page','index.html'));
+})
+
+app.get('/signup',(req,res)=>{
+  res.sendFile(path.join(__dirname, 'public/signup-page','index.html'));
+})
+
+const PORT = process.env.PORT ;
 app.listen(PORT, () => {
   console.log(`Server running on http://localhost:${PORT}`);
 });
