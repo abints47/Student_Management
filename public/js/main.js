@@ -1,5 +1,12 @@
 const API_URL = '/api/students';
 
+function authHeaders(extra = {}) {
+  return {
+    Authorization: `Bearer ${localStorage.getItem('token') || ''}`,
+    ...extra
+  };
+}
+
 const studentForm = document.getElementById('studentForm');
 const studentIdInput = document.getElementById('studentId');
 const nameInput = document.getElementById('name');
@@ -39,7 +46,7 @@ function escapeHtml(str) {
 async function fetchStudents(query = '') {
   try {
     const url = query ? `${API_URL}?search=${encodeURIComponent(query)}` : API_URL;
-    const res = await fetch(url);
+    const res = await fetch(url, { headers: authHeaders() });
     const data = await res.json();
 
     if (!res.ok) {
@@ -92,7 +99,7 @@ studentForm.addEventListener('submit', async (e) => {
   try {
     const res = await fetch(id ? `${API_URL}/${id}` : API_URL, {
       method: id ? 'PUT' : 'POST',
-      headers: { 'Content-Type': 'application/json' },
+      headers: authHeaders({ 'Content-Type': 'application/json' }),
       body: JSON.stringify(payload)
     });
 
@@ -135,7 +142,7 @@ tableBody.addEventListener('click', async (e) => {
     if (!confirm('Are you sure you want to delete this student?')) return;
 
     try {
-      const res = await fetch(`${API_URL}/${id}`, { method: 'DELETE' });
+      const res = await fetch(`${API_URL}/${id}`, { method: 'DELETE', headers: authHeaders() });
       const data = await res.json();
 
       if (!res.ok) {
@@ -168,4 +175,9 @@ searchInput.addEventListener('input', (e) => {
   fetchStudents(e.target.value.trim());
 });
 
-fetchStudents();
+// Require a token before loading the student directory
+if (!localStorage.getItem('token')) {
+  window.location.replace('/login');
+} else {
+  fetchStudents();
+}

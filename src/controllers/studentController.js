@@ -1,8 +1,7 @@
-const express = require('express');
-const app = express.Router();
 const Student = require('../models/Student');
 
-app.get('/', async (req, res) => {
+// Get all students, optionally filtered by name or roll number
+const getStudents = async (req, res) => {
   try {
     const search = req.query.search ? req.query.search.trim() : '';
     const filter = search
@@ -19,9 +18,9 @@ app.get('/', async (req, res) => {
   } catch (error) {
     res.status(500).json({ message: 'Failed to fetch students', error: error.message });
   }
-});
+};
 
-app.post('/', async (req, res) => {
+const createStudent = async (req, res) => {
   try {
     const { name, rollNumber, email, course } = req.body;
     const student = new Student({ name, rollNumber, email, course });
@@ -39,9 +38,10 @@ app.post('/', async (req, res) => {
     }
     res.status(500).json({ message: 'Failed to add student', error: error.message });
   }
-});
+};
 
-app.put('/:id', async (req, res) => {
+// Update an existing student
+const updateStudent = async (req, res) => {
   try {
     const { name, rollNumber, email, course } = req.body;
     const updatedStudent = await Student.findByIdAndUpdate(
@@ -67,9 +67,10 @@ app.put('/:id', async (req, res) => {
     }
     res.status(500).json({ message: 'Failed to update student', error: error.message });
   }
-});
+};
 
-app.delete('/:id', async (req, res) => {
+// Delete a student
+const deleteStudent = async (req, res) => {
   try {
     const deletedStudent = await Student.findByIdAndDelete(req.params.id);
     if (!deletedStudent) {
@@ -79,6 +80,11 @@ app.delete('/:id', async (req, res) => {
   } catch (error) {
     res.status(500).json({ message: 'Failed to delete student', error: error.message });
   }
-});
+};
 
-module.exports = app;
+module.exports = {
+  getStudents,
+  createStudent,
+  updateStudent,
+  deleteStudent
+};

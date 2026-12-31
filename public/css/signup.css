@@ -35,6 +35,10 @@ h2 {
 }
 
 
+.form-group {
+  margin-bottom: 1rem;
+}
+
 label {
   display: block;
   font-size: 0.85rem;
@@ -114,6 +118,10 @@ input.invalid {
   font-weight: 600;
   text-align: center;
   margin-top: 0.75rem;
+}
+
+.success-msg.error {
+  color: #dc2626;
 }
 
 .footer-text {

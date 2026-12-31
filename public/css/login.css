@@ -154,6 +154,10 @@ input.invalid {
   margin-top: 0.75rem;
 }
 
+.success-msg.error {
+  color: #dc2626;
+}
+
 .footer-text {
   text-align: center;
   font-size: 0.85rem;

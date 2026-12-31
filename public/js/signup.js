@@ -23,9 +23,19 @@ function setError(input, errorEl, message) {
   input.classList.toggle("invalid", Boolean(message));
 }
 
-form.addEventListener("submit", (e) => {
+function showMessage(message, type = "success") {
+  successMsg.textContent = message;
+  successMsg.classList.toggle("error", type === "error");
+}
+
+fullName.addEventListener("input", () => setError(fullName, nameError, ""));
+email.addEventListener("input", () => setError(email, emailError, ""));
+password.addEventListener("input", () => setError(password, passwordError, ""));
+confirmPassword.addEventListener("input", () => setError(confirmPassword, confirmError, ""));
+
+form.addEventListener("submit", async (e) => {
   e.preventDefault();
-  successMsg.textContent = "";
+  showMessage("");
   let isValid = true;
 
   // Validate Name
@@ -61,11 +71,42 @@ form.addEventListener("submit", (e) => {
     setError(confirmPassword, confirmError, "");
   }
 
-  // Submit if valid
-  if (isValid) {
-    successMsg.textContent = `Account created for ${fullName.value.trim()}!`;
+  if (!isValid) return;
+
+  const submitBtn = form.querySelector(".submit-btn");
+  submitBtn.disabled = true;
+  submitBtn.textContent = "Creating account...";
+
+  try {
+    const res = await fetch("/api/auth/signup", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        fullName: fullName.value.trim(),
+        email: email.value.trim(),
+        password: password.value
+      })
+    });
+
+    const data = await res.json();
+    if (!res.ok) {
+      throw new Error(data.message || "Failed to create account.");
+    }
+
+    // Store the JWT so the student page can authenticate its API calls
+    localStorage.setItem("token", data.token);
+
+    showMessage(`Account created for ${data.user.fullName}!`, "success");
     form.reset();
     password.type = "password";
     togglePassword.textContent = "Show";
+
+    // Redirect to the main student management page
+    window.location.href = "/";
+  } catch (error) {
+    showMessage(error.message, "error");
+  } finally {
+    submitBtn.disabled = false;
+    submitBtn.textContent = "Sign Up";
   }
 });

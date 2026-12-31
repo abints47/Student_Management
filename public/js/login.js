@@ -16,7 +16,6 @@ if (savedEmail) {
   rememberMe.checked = true;
 }
 
-// Toggle password visibility
 togglePassword.addEventListener("click", () => {
   const isHidden = password.type === "password";
   password.type = isHidden ? "text" : "password";
@@ -32,9 +31,10 @@ function setError(input, errorEl, message) {
 email.addEventListener("input", () => setError(email, emailError, ""));
 password.addEventListener("input", () => setError(password, passwordError, ""));
 
-form.addEventListener("submit", (e) => {
+form.addEventListener("submit", async (e) => {
   e.preventDefault();
   successMsg.textContent = "";
+  successMsg.classList.remove("error");
 
   const emailValue = email.value.trim();
   const passwordValue = password.value;
@@ -56,15 +56,44 @@ form.addEventListener("submit", (e) => {
 
   if (!isValid) return;
 
-  // Handle "Remember me"
-  if (rememberMe.checked) {
-    localStorage.setItem("rememberedEmail", emailValue);
-  } else {
-    localStorage.removeItem("rememberedEmail");
-  }
+  const submitBtn = form.querySelector(".submit-btn");
+  submitBtn.disabled = true;
+  submitBtn.textContent = "Logging in...";
 
-  successMsg.textContent = `Welcome back, ${emailValue}!`;
-  password.value = "";
-  password.type = "password";
-  togglePassword.textContent = "Show";
+  try {
+    const res = await fetch("/api/auth/login", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ email: emailValue, password: passwordValue })
+    });
+
+    const data = await res.json();
+    if (!res.ok) {
+      throw new Error(data.message || "Failed to log in.");
+    }
+
+    
+    // Store the JWT so the student page can authenticate its API calls
+    localStorage.setItem("token", data.token);
+
+    if (rememberMe.checked) {
+      localStorage.setItem("rememberedEmail", emailValue);
+    } else {
+      localStorage.removeItem("rememberedEmail");
+    }
+
+    successMsg.textContent = `Welcome back, ${data.user.fullName}!`;
+    password.value = "";
+    password.type = "password";
+    togglePassword.textContent = "Show";
+
+    // Redirect to the main student management page
+    window.location.href = "/";
+  } catch (error) {
+    successMsg.textContent = error.message;
+    successMsg.classList.add("error");
+  } finally {
+    submitBtn.disabled = false;
+    submitBtn.textContent = "Log In";
+  }
 });
