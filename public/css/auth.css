@@ -267,3 +267,32 @@ input.invalid {
   color: #6b7280;
   line-height: 1.55;
 }
+/* Google sign-in */
+.divider {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 20px 0 16px;
+  color: #9ca3af;
+  font-size: 0.85rem;
+}
+
+.divider::before,
+.divider::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: #e5e7eb;
+}
+
+.google-btn-wrap {
+  display: flex;
+  justify-content: center;
+  min-height: 44px;
+}
+
+.google-unavailable {
+  font-size: 0.85rem;
+  color: #ef4444;
+  text-align: center;
+}

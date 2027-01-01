@@ -39,9 +39,14 @@
       <p id="successMsg" class="success-msg"></p>
     </form>
 
+    <div class="divider"><span>or</span></div>
+    <div id="googleBtn" class="google-btn-wrap"></div>
+
     <p class="footer-text">Don't have an account? <a href="/signup">Sign up</a></p>
   </div>
 
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
+  <script src="/js/googleAuth.js"></script>
   <script src="/js/login.js"></script>
 </body>
 </html>

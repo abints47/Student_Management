@@ -8,7 +8,13 @@ const login = async (req, res) => {
     const cleanEmail = typeof email === 'string' ? email.trim().toLowerCase() : '';
 
     const user = await User.findOne({ email: cleanEmail });
-    const passwordMatches = user && (await bcrypt.compare(password || '', user.password));
+
+    // Accounts created via Google have no password, so they cannot log in this way
+    if (!user || !user.password) {
+      return res.status(401).json({ message: 'Invalid email or password.' });
+    }
+
+    const passwordMatches = await bcrypt.compare(password || '', user.password);
 
     if (!passwordMatches) {
       return res.status(401).json({ message: 'Invalid email or password.' });

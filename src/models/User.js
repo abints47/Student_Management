@@ -16,7 +16,16 @@ const loginScheme =  new mongoose.Schema({
     },
     password : {
         type : String,
-        required : true
+        // Password is only required for accounts that sign up with email/password
+        required : function () {
+            return !this.googleId;
+        }
+    },
+    googleId : {
+        type : String,
+        unique : true,
+        sparse : true,
+        trim : true
     },
     role : {
         type: String,
@@ -30,5 +39,3 @@ const loginScheme =  new mongoose.Schema({
 });
 
 module.exports = mongoose.model('Login',loginScheme );
-
-
