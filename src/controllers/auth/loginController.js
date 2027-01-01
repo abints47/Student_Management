@@ -2,7 +2,6 @@ const bcrypt = require('bcrypt');
 const User = require('../../models/User');
 const generateToken = require('../../utils/generateToken');
 
-// Log in: compare the entered password with the stored hash
 const login = async (req, res) => {
   try {
     const { email, password } = req.body;

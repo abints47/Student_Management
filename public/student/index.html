@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Student Dashboard</title>
+  <link rel="stylesheet" href="/css/main.css" />
+</head>
+<body>
+  <div class="container">
+    <header class="topbar">
+      <div>
+        <h1>Student Dashboard</h1>
+        <p>Your personal profile and academic details.</p>
+      </div>
+      <div class="user-menu">
+        <span id="studentName" class="user-name"></span>
+        <button type="button" id="logoutBtn" class="btn btn-secondary">Log out</button>
+      </div>
+    </header>
+
+    <div id="messageBox" class="message hidden"></div>
+
+    <section class="card profile-card">
+      <div class="avatar" id="avatar">S</div>
+      <div class="profile-summary">
+        <h2 id="profileName">Loading...</h2>
+        <p id="profileEmail" class="muted"></p>
+        <span class="role-badge" id="roleBadge">Student</span>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Profile Details</h2>
+      <div id="detailsContainer">
+        <p class="empty-state">Loading profile...</p>
+      </div>
+    </section>
+  </div>
+
+  <script src="/js/student.js"></script>
+</body>
+</html>

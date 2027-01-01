@@ -93,16 +93,17 @@ form.addEventListener("submit", async (e) => {
       throw new Error(data.message || "Failed to create account.");
     }
 
-    // Store the JWT so the student page can authenticate its API calls
+    // Store the JWT and user so the student dashboard can authenticate its API calls
     localStorage.setItem("token", data.token);
+    localStorage.setItem("user", JSON.stringify(data.user));
 
     showMessage(`Account created for ${data.user.fullName}!`, "success");
     form.reset();
     password.type = "password";
     togglePassword.textContent = "Show";
 
-    // Redirect to the main student management page
-    window.location.href = "/";
+    // New accounts are students, so go to the student profile dashboard
+    window.location.href = data.user.role === "admin" ? "/admin" : "/student";
   } catch (error) {
     showMessage(error.message, "error");
   } finally {

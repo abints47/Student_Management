@@ -5,6 +5,7 @@ const path = require('path');
 const studentRoutes = require('./routes/studentRoutes');
 const loginRoutes = require('./routes/auth/loginRoutes');
 const signupRoutes = require('./routes/auth/signupRoutes');
+const meRoutes = require('./routes/auth/meRoutes');
 const { notFound, errorHandler } = require('./middleware/errorHandler');
 
 const app = express();
@@ -16,6 +17,7 @@ app.use(express.static(path.join(__dirname, '..', 'public')));
 app.use('/api/students', studentRoutes);
 app.use('/api/auth/login', loginRoutes);
 app.use('/api/auth/signup', signupRoutes);
+app.use('/api/auth/me', meRoutes);
 
 app.get('/api/health', (req, res) => {
   res.status(200).json({ status: 'OK', message: 'API is running!' });

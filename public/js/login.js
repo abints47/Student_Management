@@ -73,8 +73,9 @@ form.addEventListener("submit", async (e) => {
     }
 
     
-    // Store the JWT so the student page can authenticate its API calls
+    // Store the JWT and user so the correct dashboard can authenticate its API calls
     localStorage.setItem("token", data.token);
+    localStorage.setItem("user", JSON.stringify(data.user));
 
     if (rememberMe.checked) {
       localStorage.setItem("rememberedEmail", emailValue);
@@ -87,8 +88,8 @@ form.addEventListener("submit", async (e) => {
     password.type = "password";
     togglePassword.textContent = "Show";
 
-    // Redirect to the main student management page
-    window.location.href = "/";
+    // Redirect based on role: admins manage students, students see their profile
+    window.location.href = data.user.role === "admin" ? "/admin" : "/student";
   } catch (error) {
     successMsg.textContent = error.message;
     successMsg.classList.add("error");

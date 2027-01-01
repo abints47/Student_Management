@@ -175,9 +175,45 @@ searchInput.addEventListener('input', (e) => {
   fetchStudents(e.target.value.trim());
 });
 
-// Require a token before loading the student directory
-if (!localStorage.getItem('token')) {
+const logoutBtn = document.getElementById('logoutBtn');
+const adminName = document.getElementById('adminName');
+
+function logout() {
+  localStorage.removeItem('token');
+  localStorage.removeItem('user');
   window.location.replace('/login');
-} else {
-  fetchStudents();
 }
+
+logoutBtn.addEventListener('click', logout);
+
+// Require an authenticated admin before loading the student directory
+async function initAdminDashboard() {
+  const token = localStorage.getItem('token');
+  if (!token) {
+    window.location.replace('/login');
+    return;
+  }
+
+  try {
+    const res = await fetch('/api/auth/me', {
+      headers: authHeaders()
+    });
+    const data = await res.json();
+
+    if (res.status === 401) {
+      logout();
+      return;
+    }
+    if (!res.ok || data.user.role !== 'admin') {
+      window.location.replace('/student');
+      return;
+    }
+
+    adminName.textContent = data.user.fullName;
+    fetchStudents();
+  } catch (error) {
+    logout();
+  }
+}
+
+initAdminDashboard();

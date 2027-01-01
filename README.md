@@ -5,8 +5,9 @@ A full-stack student management application built with Node.js, Express, MongoDB
 ## Features
 
 - User signup and login (passwords hashed with bcrypt)
-- Redirect to the student management page after authentication
-- Add, edit, delete, and search students
+- Role-based dashboards: admins manage students, students view their own profile
+- Admin: add, edit, delete, and search students
+- Student: view profile details linked by account email
 
 ## Project Structure
 
@@ -31,11 +32,15 @@ A full-stack student management application built with Node.js, Express, MongoDB
 │   │       └── signupRoutes.js      # POST /api/auth/signup
 │   └── middleware/errorHandler.js   # 404 and error handlers
 └── public/
-    ├── index.html                   # Student management page
+    ├── index.html                   # Role-based redirect page
+    ├── admin/index.html             # Admin dashboard
+    ├── student/index.html           # Student profile dashboard
     ├── auth/
     │   ├── login/index.html         # Login page
     │   └── signup/index.html        # Signup page
-    ├── css/                         # Stylesheets
+    ├── css/
+    │   ├── auth.css                 # Shared login/signup styles
+    │   └── main.css                 # Shared dashboard styles
     └── js/                          # Client-side scripts
 ```
 
@@ -71,7 +76,10 @@ A full-stack student management application built with Node.js, Express, MongoDB
 | GET    | `/api/health`       | Health check         |
 | POST   | `/api/auth/signup`  | Create an account    |
 | POST   | `/api/auth/login`   | Log in               |
-| GET    | `/api/students`     | List/search students |
-| POST   | `/api/students`     | Add a student        |
-| PUT    | `/api/students/:id` | Update a student     |
-| DELETE | `/api/students/:id` | Delete a student     |
+| GET    | `/api/auth/me`      | Current user + profile (auth required) |
+| GET    | `/api/students`     | List/search students (admin only) |
+| POST   | `/api/students`     | Add a student (admin only) |
+| PUT    | `/api/students/:id` | Update a student (admin only) |
+| DELETE | `/api/students/:id` | Delete a student (admin only) |
+
+> Admin accounts are not created through public signup. Set a user's `role` to `admin` in MongoDB to grant admin access.
