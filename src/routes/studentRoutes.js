@@ -12,9 +12,9 @@ const router = express.Router();
 
 router.use(protect, authorize('admin'));
 
-router.get('/', getStudents);
-router.post('/', createStudent);
-router.put('/:id', updateStudent);
-router.delete('/:id', deleteStudent);
+router.get('/',authorize('admin'), getStudents);
+router.post('/', authorize('admin'), createStudent);
+router.put('/:id', authorize('admin'), updateStudent);
+router.delete('/:id', authorize('admin'), deleteStudent);
 
 module.exports = router;
