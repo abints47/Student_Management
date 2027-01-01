@@ -4,34 +4,37 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Student Management System</title>
-  <link rel="stylesheet" href="/css/main.css" />
+  <link rel="stylesheet" href="/css/auth.css" />
 </head>
-<body>
-  <div class="container">
-    <div class="card empty-state">Redirecting to your dashboard...</div>
-  </div>
+<body class="landing-body">
+  <main class="landing">
+    <section class="landing-hero">
+      <h1>Student Management System</h1>
+      <p class="landing-tagline">
+        A simple way for schools to manage student records and for students to
+        keep their profile details in one place.
+      </p>
 
-  <script>
-    (async () => {
-      const token = localStorage.getItem("token");
-      if (!token) {
-        window.location.replace("/login");
-        return;
-      }
+      <div class="landing-actions">
+        <a href="/login" class="landing-btn landing-btn-primary">Log In</a>
+        <a href="/signup" class="landing-btn landing-btn-secondary">Sign Up</a>
+      </div>
+    </section>
 
-      try {
-        const res = await fetch("/api/auth/me", {
-          headers: { Authorization: `Bearer ${token}` }
-        });
-        if (!res.ok) throw new Error("Unauthorized");
-        const data = await res.json();
-        window.location.replace(data.user.role === "admin" ? "/admin" : "/student");
-      } catch (error) {
-        localStorage.removeItem("token");
-        localStorage.removeItem("user");
-        window.location.replace("/login");
-      }
-    })();
-  </script>
+    <section class="landing-features">
+      <div class="landing-card">
+        <h3>Manage Student Records</h3>
+        <p>Admins can add, update, delete, and search student details with ease.</p>
+      </div>
+      <div class="landing-card">
+        <h3>Student Profiles</h3>
+        <p>Students log in to view their own profile, roll number, and course details.</p>
+      </div>
+      <div class="landing-card">
+        <h3>Role-Based Access</h3>
+        <p>Admins see the management dashboard while students see only their profile.</p>
+      </div>
+    </section>
+  </main>
 </body>
 </html>

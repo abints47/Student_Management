@@ -32,7 +32,7 @@ A full-stack student management application built with Node.js, Express, MongoDB
 │   │       └── signupRoutes.js      # POST /api/auth/signup
 │   └── middleware/errorHandler.js   # 404 and error handlers
 └── public/
-    ├── index.html                   # Role-based redirect page
+    ├── index.html                   # Landing page
     ├── admin/index.html             # Admin dashboard
     ├── student/index.html           # Student profile dashboard
     ├── auth/
