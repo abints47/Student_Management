@@ -3,8 +3,8 @@ import googleAuth from '../../controllers/auth/googleController.js';
 
 const router = express.Router();
 
-// Expose the public client ID so the frontend does not hardcode it
 router.get('/config', (req, res) => {
+  res.set('Cache-Control', 'no-store');
   res.json({ clientId: process.env.GOOGLE_CLIENT_ID || '' });
 });
 
