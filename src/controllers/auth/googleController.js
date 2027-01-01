@@ -1,6 +1,6 @@
-const { OAuth2Client } = require('google-auth-library');
-const User = require('../../models/User');
-const generateToken = require('../../utils/generateToken');
+import { OAuth2Client } from 'google-auth-library';
+import User from '../../models/User.js';
+import generateToken from '../../utils/generateToken.js';
 
 const client = new OAuth2Client(process.env.GOOGLE_CLIENT_ID);
 
@@ -33,7 +33,7 @@ const googleAuth = async (req, res) => {
         await user.save();
       }
     } else {
-      // New user via Google — no password required
+      // New user via Google - no password required
       user = await User.create({
         fullName: name || cleanEmail.split('@')[0],
         email: cleanEmail,
@@ -56,4 +56,4 @@ const googleAuth = async (req, res) => {
   }
 };
 
-module.exports = googleAuth;
+export default googleAuth;

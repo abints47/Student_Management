@@ -1,7 +1,7 @@
-const Student = require('../models/Student');
+import Student from '../models/Student.js';
 
 // Get all students, optionally filtered by name or roll number
-const getStudents = async (req, res) => {
+export const getStudents = async (req, res) => {
   try {
     const search = req.query.search ? req.query.search.trim() : '';
     const filter = search
@@ -20,7 +20,7 @@ const getStudents = async (req, res) => {
   }
 };
 
-const createStudent = async (req, res) => {
+export const createStudent = async (req, res) => {
   try {
     const { name, rollNumber, email, course } = req.body;
     const student = new Student({ name, rollNumber, email, course });
@@ -41,7 +41,7 @@ const createStudent = async (req, res) => {
 };
 
 // Update an existing student
-const updateStudent = async (req, res) => {
+export const updateStudent = async (req, res) => {
   try {
     const { name, rollNumber, email, course } = req.body;
     const updatedStudent = await Student.findByIdAndUpdate(
@@ -70,7 +70,7 @@ const updateStudent = async (req, res) => {
 };
 
 // Delete a student
-const deleteStudent = async (req, res) => {
+export const deleteStudent = async (req, res) => {
   try {
     const deletedStudent = await Student.findByIdAndDelete(req.params.id);
     if (!deletedStudent) {
@@ -80,11 +80,4 @@ const deleteStudent = async (req, res) => {
   } catch (error) {
     res.status(500).json({ message: 'Failed to delete student', error: error.message });
   }
-};
-
-module.exports = {
-  getStudents,
-  createStudent,
-  updateStudent,
-  deleteStudent
 };

@@ -1,13 +1,17 @@
-const express = require('express');
-const cors = require('cors');
-const path = require('path');
+import express from 'express';
+import cors from 'cors';
+import path from 'path';
+import { fileURLToPath } from 'url';
 
-const studentRoutes = require('./routes/studentRoutes');
-const loginRoutes = require('./routes/auth/loginRoutes');
-const signupRoutes = require('./routes/auth/signupRoutes');
-const googleRoutes = require('./routes/auth/googleRoutes');
-const meRoutes = require('./routes/auth/meRoutes');
-const { notFound, errorHandler } = require('./middleware/errorHandler');
+import studentRoutes from './routes/studentRoutes.js';
+import loginRoutes from './routes/auth/loginRoutes.js';
+import signupRoutes from './routes/auth/signupRoutes.js';
+import googleRoutes from './routes/auth/googleRoutes.js';
+import meRoutes from './routes/auth/meRoutes.js';
+import { notFound, errorHandler } from './middleware/errorHandler.js';
+
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
 
 const app = express();
 
@@ -33,8 +37,7 @@ app.get('/signup', (req, res) => {
   res.sendFile(path.join(__dirname, '..', 'public', 'auth', 'signup', 'index.html'));
 });
 
-
 app.use(notFound);
 app.use(errorHandler);
 
-module.exports = app;
+export default app;

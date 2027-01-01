@@ -1,5 +1,5 @@
-const express = require('express');
-const googleAuth = require('../../controllers/auth/googleController');
+import express from 'express';
+import googleAuth from '../../controllers/auth/googleController.js';
 
 const router = express.Router();
 
@@ -10,4 +10,4 @@ router.get('/config', (req, res) => {
 
 router.post('/', googleAuth);
 
-module.exports = router;
+export default router;

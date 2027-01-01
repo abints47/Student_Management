@@ -1,20 +1,20 @@
-const express = require('express');
-const {
+import express from 'express';
+import {
   getStudents,
   createStudent,
   updateStudent,
   deleteStudent
-} = require('../controllers/studentController');
+} from '../controllers/studentController.js';
 
-const { protect, authorize } = require('../middleware/authMiddleware');
+import { protect, authorize } from '../middleware/authMiddleware.js';
 
 const router = express.Router();
 
 router.use(protect, authorize('admin'));
 
-router.get('/',authorize('admin'), getStudents);
+router.get('/', authorize('admin'), getStudents);
 router.post('/', authorize('admin'), createStudent);
 router.put('/:id', authorize('admin'), updateStudent);
 router.delete('/:id', authorize('admin'), deleteStudent);
 
-module.exports = router;
+export default router;

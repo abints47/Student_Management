@@ -1,5 +1,5 @@
-const User = require('../../models/User');
-const Student = require('../../models/Student');
+import User from '../../models/User.js';
+import Student from '../../models/Student.js';
 
 const getMe = async (req, res) => {
   try {
@@ -27,4 +27,4 @@ const getMe = async (req, res) => {
   }
 };
 
-module.exports = getMe;
+export default getMe;

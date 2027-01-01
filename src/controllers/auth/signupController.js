@@ -1,6 +1,6 @@
-const bcrypt = require('bcrypt');
-const User = require('../../models/User');
-const generateToken = require('../../utils/generateToken');
+import bcrypt from 'bcrypt';
+import User from '../../models/User.js';
+import generateToken from '../../utils/generateToken.js';
 
 // Sign up: validate the details, hash the password, and create a new user
 const signup = async (req, res) => {
@@ -41,4 +41,4 @@ const signup = async (req, res) => {
   }
 };
 
-module.exports = signup;
+export default signup;
